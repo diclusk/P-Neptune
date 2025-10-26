@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project NEPTUNE</title>
+  <link rel="stylesheet" href="src/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+</head>
+<body>
+  
+  <nav class="navbar">
+    <img src="src/icons/neptune.png" alt="neptune" style="width: 50px; height: 50px; margin-right: 10px; box-shadow: 0 0 20px 5px rgb(0, 123, 255, 0.9); border-radius: 50%;">
+   <i class="a" style="color: white; font-size: 40px; margin-right: 10px;"></i> 
+    <div class="logo" style="color: white;">Project<span>NEPTUNE</span></div>
+    <ul class="nav-links">
+    <li><a href="#home" onclick="scrollToSection('home')">Home</a></li>
+    <li><a href="#about" onclick="scrollToSection('about')">About</a></li>
+    <li><a href="#skills" onclick="scrollToSection('skills')">Skills</a></li>
+    <li><a href="#courses" onclick="scrollToSection('courses')">Courses</a></li>
+    <li><a href="#contact" onclick="scrollToSection('contact')">Contact</a></li>
+  </nav>
+
+  <script>
+
+function scrollToSection(sectionId) {
+  const section = document.getElementById(sectionId);
+
+  if (section) {
+    // Use scrollIntoView with smooth behavior
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+  var prevScrollpos = window.pageYOffset;
+  var navbar = document.querySelector(".navbar");
+
+  window.onscroll = function() {
+    var currentScrollPos = window.pageYOffset;
+    if (prevScrollpos > currentScrollPos) {
+      navbar.style.top = "0"; 
+    } else {
+      navbar.style.top = "-70px";
+    }
+    prevScrollpos = currentScrollPos;
+  };
+
+  </script>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Kembangkan Potensimu!</h1>
+      <p>Unlock your potential with our comprehensive soft skills training</p>
+      <a href="#skills" class="cta-button">Mulai Gratis</a>
+    </div>
+  </section>
+
+  <section id="about" class="about-section">
+  <div class="about-container">
+    <div class="about">
+      <img src="src/icons/neptune.png" alt="About Project Neptune" style="width: 250px; height: 250px; float: inline-start; margin-right: 30px; padding-left: 20px; box-shadow: 0 0 20px 5px rgba(0, 123, 255, 0.7); border-radius: 50%;">
+      <h2 style="color: white; text-align: center;">Apa itu Project<span style="color: #007bff;"> Neptune?</span></h2>
+      <p style="margin-top: 1.5rem; text-align: justify; color: white; line-height: 1.8;">
+        Project Neptune adalah website yang dirancang sebagai ruang belajar dan pengembangan diri, khususnya di bidang soft skill — kemampuan non-teknis yang membentuk cara kita berpikir, berinteraksi, dan menghadapi dunia. 
+      </p>
+      <p style="margin-top: 1rem; text-align: justify; color: white; line-height: 1.8;">
+        Di sini, kamu bisa belajar hal-hal penting seperti komunikasi yang efektif, kerja sama tim, manajemen waktu, kreativitas, hingga cara membangun kepercayaan diri. Semua materi disusun dengan gaya yang ringan, praktis, dan bisa langsung kamu terapkan dalam kehidupan sehari-hari.
+      </p>
+      <p style="margin-top: 1rem; text-align: justify; color: white; line-height: 1.8;">
+        Tujuan utama Project Neptune adalah menjadi tempat di mana siapa pun bisa mulai memahami dan melatih kemampuan dirinya tanpa tekanan. Website ini bukan cuma sekadar tempat baca artikel, tapi juga wadah untuk <strong>grow together</strong> — tempat kamu bisa bereksperimen, refleksi, dan bertumbuh lewat pengalaman belajar yang lebih manusiawi dan relevan dengan dunia modern.
+      </p>
+    </div>
+  </div>
+</section>
+
+  <section id="skills" class="skills-section">
+    <h2 style="color: white;">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <i class="fas fa-comments"></i>
+        <h3>Communication</h3>
+        <p>Master the art of effective communication</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-users"></i>
+        <h3>Leadership</h3>
+        <p>Develop strong leadership abilities</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-brain"></i>
+        <h3>Critical Thinking</h3>
+        <p>Enhance your problem-solving skills</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-handshake"></i>
+        <h3>Teamwork</h3>
+        <p>Excel in collaborative environments</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses" class="courses-section">
+    <h2 style="color: white;">Featured Courses</h2>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-image">
+          <img src="src/icons/Globalization-amico.png" alt="Effective Communication Course">
+        </div>
+        <div class="course-content">
+          <h3>Effective Communication</h3>
+          <p>Learn to communicate with confidence</p>
+          <a href="#" class="course-btn">Learn More</a>
+        </div>
+      </div>
+      <div class="course-card">
+        <img src="https://source.unsplash.com/600x400/?leadership" alt="Leadership Course">
+        <div class="course-content">
+          <h3>Leadership Mastery</h3>
+          <p>Become an inspiring leader</p>
+          <a href="#" class="course-btn">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+    <div class="contact-form">
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2025 SoftSkillsPro. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
