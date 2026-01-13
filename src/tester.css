@@ -1,0 +1,20 @@
+.planet {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle at 30% 30%, #00aaff, #001a4d);
+  border-radius: 50%;
+  box-shadow: 0 0 40px #0077ffcc;
+}
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(270deg, #001a4d, #004080, #001a4d);
+  background-size: 600% 600%;
+  animation: backgroundMove 20s ease infinite;
+  color: #ffffff;
+}

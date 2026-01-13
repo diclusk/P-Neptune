@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Project NEPTUNE</title>
+    <link rel="stylesheet" href="src/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" style="display: none;" role="status" aria-label="Loading content">
+        <div class="nebula"></div>
+        <div class="loading-center">
+            <img src="src/icons/Rocket_Ping.png" alt="Project Neptune" class="logo" style="padding-left: 20px; margin-bottom: 20px;">
+            <div class="spinner-ring" aria-hidden="true"></div>
+            <div class="loading-text" style="margin-bottom: 60px;">Preparing Neptune...</div>
+        </div>
+    </div>
+
+    <!-- Login Container -->
+    <div class="container">
+        <div class="login-box">
+            <div class="login-header">
+                <img src="src/icons/neptune.png" alt="NEPTUNE Logo" style="width: 50px; height: 50px;">
+                <h2>Project<span>NEPTUNE</span></h2>
+            </div>
+            <form class="login-form">
+                <div class="input-group">
+                    <div class="input-field">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Username/Email" required>
+                    </div>
+                    <div class="input-field">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <div class="remember-forgot">
+                        <label>
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+                <div class="or-divider">
+                    <span>or</span>
+                </div>
+                <div class="social-login">
+                    <button class="google-btn">
+                        <i class="fab fa-google"></i>
+                        Continue with Google
+                    </button>
+                    <button class="github-btn">
+                        <i class="fab fa-github"></i>
+                        Continue with GitHub
+                    </button>
+                </div>
+                <div class="register-link">
+                    Don't have an account? <a href="#">Sign up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+   <script>
+const loginBtn = document.querySelector('.login-btn');
+const usernameInput = document.getElementById('username');
+const passwordInput = document.getElementById('password');
+const loadingScreen = document.getElementById('loading-screen');
+
+function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+loginBtn.addEventListener('click', async function(event) {
+    event.preventDefault();
+
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value.trim();
+
+    if (!username || !password) {
+        alert('Username and password cannot be blank!');
+        return; // stop if empty
+    }
+
+    // Show loading screen
+    loadingScreen.style.display = 'flex';
+    loadingScreen.style.opacity = '1';
+
+    // Wait a frame to ensure the screen renders
+    await wait(0);
+
+    // Simulate loading (5seconds)
+    await wait(6000);
+
+    // Fade out
+    loadingScreen.style.transition = 'opacity 0.6s ease';
+    loadingScreen.style.opacity = '0';
+
+    // Wait for fade to complete
+    await wait(20);
+
+    // Redirect to main page
+    window.location.href = 'main.html';
+});
+</script>
+
+</body>
+</html>

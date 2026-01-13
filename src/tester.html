@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Neptune</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #001a4d, #000814);
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <!-- Container for Three.js -->
+  <canvas id="neptuneCanvas"></canvas>
+
+  <!-- Three.js CDN -->
+  <script src="https://unpkg.com/three@0.164.0/build/three.min.js"></script>
+
+  <!-- Your custom JS -->
+  <script>
+    // === Scene setup ===
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('neptuneCanvas'), antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+
+    // === Create Neptune sphere ===
+    const texture = new THREE.TextureLoader().load('2k_neptune.jpg'); // put your texture image here
+    const geometry = new THREE.SphereGeometry(2, 64, 64);
+    const material = new THREE.MeshStandardMaterial({ map: texture });
+    const neptune = new THREE.Mesh(geometry, material);
+    scene.add(neptune);
+
+    // === Lighting ===
+    const light = new THREE.PointLight(0xffffff, 2);
+    light.position.set(5, 5, 5);
+    scene.add(light);
+
+    // === Camera position ===
+    camera.position.z = 5;
+
+    // === Animation loop ===
+    function animate() {
+      requestAnimationFrame(animate);
+      neptune.rotation.y += 0.003; // makes Neptune spin
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // === Responsive resize ===
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
